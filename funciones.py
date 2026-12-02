@@ -23,6 +23,14 @@ menu_cuatro = """
 """
 
 def transformar_datos_archivo()->list[dict]:
+    """Documentación:/n
+    Lee los datos de cada linea del archivo csv, limpia espacio y salto de linea
+    al principio y al final, luego guarda en una lista subcadenas del dato limpio,
+    el primer elemento de la lista es el encabeza por lo tanto las claves
+    y los demas elementos son los valores de los libro. Se guarda en un diccionario.
+    Para después cada libro se guarda como elemento de una lista_libros./n
+    Return: Retorna una lista como elemento son diccionarios 
+    """
     lista_libros = []
     with open("Parcial_2/libros.csv", "r") as archivo:
         datos = archivo.read()
@@ -42,11 +50,26 @@ def transformar_datos_archivo()->list[dict]:
 lista_libros = transformar_datos_archivo()
 
 def validar_titulo_autor(cadena:str)->str:
+    """Documentación:/n
+    Valida si cadena está dentro del rango permitido.
+    Si no, devuelve un error reiniciando el bucle.
+    Parámetros:
+        - cadena (str) cadena de caracteres a evaluar su longitud 
+    Return: str -> devuelve la cadena evaluada con el método title.
+    """
     while len(cadena) < 3 or len(cadena) > 50:
         cadena = input("❌ ERROR ❌\nIngrese nuevamente (entre 3 y 50 caracteres): ")
     return cadena.title()
 
 def validar_genero(genero:str)->str:
+    """Documentación:/n
+    Valida tres caracteres de la cadena. normaliza el dato con el metodo capitalice, y
+    dependiendo de la cadena ingresada por input se completara la palabra correctamente.
+    .capitalize() metodo de string que transforma el primer elemento de la cadena
+    en una letra mayusculas y las demas en minusculas devuelve un string nuevo
+    Parámetros:
+        - genero (str) cadena de caracteres a verificar.
+    Return: str -> cadena de caracter completa con metodo capitalice.."""
     genero = genero.capitalize()
     while True:
             if (genero[:3] != "Cie" and genero[:3] != "Thr" and
@@ -67,18 +90,31 @@ def validar_genero(genero:str)->str:
                 return genero
 
 def validar_anio(anio:int, anio_actual:int)->int:
+    """Documentación:/n
+    Valida el dato pasado por parametros. Lo castea a entero y compara si 
+    es menor al año xxxx o mayor a año actual:
+    Parámetros:
+        - anio (int) año a validar
+        - anio_actual (int) año actual (límite del rango)
+    Return: int -> año validado"""
     anio = int(anio)
     while anio < 1500 or anio > anio_actual:
         anio = int(input("❌ERROR❌\nIngrese nuevamente el año (mayor a 1500): "))
     return anio
 
 def validar_stock_prestamos(dato:int)->int:
+    """Documentación:/n
+    Evalua si un dato entero es negativo, si lo es, da error
+    Parámetros:
+        - dato (int) dato entero a validar.
+    Return: int -> devuelve el dato entero validado"""
     dato = int(dato)
     while dato < 0:
         dato = int(input("❌ERROR❌\nIngrese nuevamente (no puede ser negativo): "))
     return dato
 
 def listar_claves(lista_libros:list[dict])->list:
+    "Documentación: 
     claves = list(lista_libros[0].keys())
     return claves
 
